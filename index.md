@@ -19,3 +19,4 @@ Static HTML requirements and reports.
 - [cgSDK understanding](./cgsdk-understanding.html)
 - [Gossip Harbor Monetization Dashboard](./gossip-harbor-monetization-dashboard.html)
 - [Gossip Harbor Order System Tutorial](./gossip-harbor-order-system-tutorial.html)
+- [Bible Merge UI Handoff](./bible-merge-ui-handoff.html)
