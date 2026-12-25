@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>November 2026 · Nine game scorecards and Merge Fever Android purchase analysis</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#182f40;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:32px 24px 48px}
+header,section{border-radius:16px;padding:clamp(18px,4vw,40px)}
+header{background:#102c3d;color:white;border-top:6px solid #51d5b3}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,51px);line-height:1.1;letter-spacing:-.04em;max-width:760px}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.025em}
+h3{font-size:17px;margin-top:22px}
+p{max-width:80ch}
+header p{color:#d1e2eb}
+.label{font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:#087165;margin-bottom:14px}
+header .label{color:#83ebcf}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.facts div{border-top:1px solid #547282;padding-top:10px;color:#c6dce5;font-size:14px}
+.facts strong{display:block;color:white;font-size:31px}
+section{margin-top:18px;background:white;border:1px solid #dfe6eb}
+.scroll{overflow:auto;margin:18px 0 12px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid #dde6ec;vertical-align:top;min-width:92px}
+th{background:#ecf3f5;color:#294b60}
+th:first-child,td:first-child{color:#607789;min-width:30px;width:36px}
+.note,footer{font-size:14px;color:#506677}
+.callout{border-left:4px solid #d29933;background:#fff7e8;padding:15px 18px;margin-top:18px}
+.bar{background:#087767;color:white;border-radius:6px;padding:8px 14px;font-size:14px;font-weight:bold}
+a{color:#006a65;text-underline-offset:3px}
+code{font-size:.91em;overflow-wrap:anywhere}
+ol{padding-left:22px}li{margin:9px 0}
+footer{margin-top:22px}
+@media(max-width:620px){main{padding:12px}.facts{grid-template-columns:1fr;gap:8px}.facts strong{font-size:24px}th,td{padding:9px 7px}}
+@media print{body{background:white;font-size:10pt}main{padding:0}header,section{padding:14px}header,.bar,th{print-color-adjust:exact}section,table,tr,.callout{break-inside:avoid}.scroll{overflow:visible}th,td{min-width:0;font-size:9pt;padding:6px}h2{font-size:16pt}}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+nav a{font-size:14px;background:white;border:1px solid #c9dedb;padding:6px 12px;border-radius:18px;text-decoration:none}
+nav a:hover,nav a:focus{background:#dbf4ed}
+.rank{font-weight:700;border-radius:5px;padding:3px 5px;white-space:nowrap;font-size:13px}
+.r0{background:#fbe2e0;color:#8d2522}.r1{background:#fff0d2;color:#734800}
+.r2{background:#e6eef8;color:#234c79}.r3,.r4{background:#d7f5ea;color:#075c4d}
+small{display:inline-block;white-space:nowrap}
+#ab3{margin-top:28px}
+section:target{border-color:#087767}
+td{overflow-wrap:anywhere}p{max-width:90ch}
+@media print{nav{display:none}section,table{break-inside:auto}section[id^="game"]{break-before:page}h2,h3,thead{break-after:avoid}th,td,.rank{font-size:8pt;padding:4px}.rank{print-color-adjust:exact}header{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<div class="label">TheAppGuruz · November 2026 &nbsp; / &nbsp; Reviewed 25 December 2026</div>
+<h1>Where players return and what they buy</h1>
+<p>Nine mobile game listings, each benchmarked separately. A closer look at Merge Fever Android traces the gap between frequent play and in-app spending.</p>
+<div class="facts"><div><strong>≈P92.9</strong>Merge Fever Android · sessions per DAU</div><div><strong>≈P65.5</strong>IAP revenue per DAU</div><div><strong>≈P57.0</strong>Revenue per payer</div></div></header>
+<nav aria-label="Report sections"><a href="#overview">Findings</a><a href="#method">Method</a><a href="#scores">Percentiles</a><a href="#iap">Buyer economics</a><a href="#products">34 products</a><a href="#energy">Energy flow</a><a href="#tracking">Code & tracking</a><a href="#tests">Experiments</a><a href="#targets">Revenue scenarios</a><a href="#ab3">CGSDK & Firebase</a> </nav>
+<nav aria-label="Game scorecards"><a href="#game0">Beachside Town</a><a href="#game1">Beachside Town iOS</a><a href="#game2">Bible Merge</a><a href="#game3">Makeover - Android</a><a href="#game4">Merge Fever - Android</a><a href="#game5">Merge Fever Town iOS</a><a href="#game6">Once upon a Merge</a><a href="#game7">Once Upon a Merge iOS</a><a href="#game8">SpellCraft: Wizard Merge Game</a></nav><section id="overview">
+<div class="label">01 / Decisions · <a href="#top">Contents ↑</a></div>
+<h2>What deserves attention first</h2>
+<p><strong>Merge Fever Android has a spending gap relative to engagement.</strong> It beats the typical game on IAP ARPDAU. But a $0.49 entry offer accounts for 55 of 86 first purchases, while just 15 Ultra Charge buyers provide almost 30% of IAP revenue. Test the step between those purchases. The production check found no AB3 traffic to explain the gap.</p>
+<p><strong>Beachside Town iOS leads retention on all three days.</strong> Bible Merge loses players early despite deep play among active users. Makeover has weak early and late retention. Once upon a Merge starts strong but sits near the median on D30.</p>
+<h3>Suggested order of investigation</h3><p class="note">Ordered by opportunity, audience size and confidence. Each row uses that listing’s own numbers. Select the name for its full scorecard.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Game</th><th scope="col">MAU</th><th scope="col">D1</th><th scope="col">D30</th><th scope="col">Min / DAU</th><th scope="col">IAP / DAU</th><th scope="col">Ad / DAU</th><th scope="col">First target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="#game4">Merge Fever - Android</a></td><td>11,690</td><td>33.26%</td><td>2.78%</td><td>44.82</td><td>$0.03400</td><td>$0.20370</td><td>IAP ARPDAU $0.034 → $0.050–0.060</td></tr>
+<tr><td>2</td><td><a href="#game2">Bible Merge</a></td><td>1,640</td><td>18.41%</td><td>1.95%</td><td>37.42</td><td>$0.05556</td><td>$0.08934</td><td>D1 18.41% → 24–26%</td></tr>
+<tr><td>3</td><td><a href="#game3">Makeover - Android</a></td><td>3,170</td><td>15.79%</td><td>0.52%</td><td>19.50</td><td>—</td><td>$0.01347</td><td>D1 15.79% → 21–23%</td></tr>
+<tr><td>4</td><td><a href="#game1">Beachside Town iOS</a></td><td>2,950</td><td>39.85%</td><td>4.89%</td><td>34.35</td><td>$0.05786</td><td>$0.17380</td><td>ARPPU $12.35 → $17–19</td></tr>
+<tr><td>5</td><td><a href="#game6">Once upon a Merge</a></td><td>3,100</td><td>28.73%</td><td>0.87%</td><td>32.68</td><td>$0.02736</td><td>$0.10874</td><td>D30 0.87% → 1.4–1.8%</td></tr>
+<tr><td>6</td><td><a href="#game0">Beachside Town</a></td><td>2,620</td><td>39.20%</td><td>3.38%</td><td>33.88</td><td>$0.05251</td><td>$0.18204</td><td>ARPPU $12.52 → $16–18</td></tr>
+<tr><td>7</td><td><a href="#game5">Merge Fever Town iOS</a></td><td>909</td><td>32.29%</td><td>1.82%</td><td>26.52</td><td>$0.03242</td><td>$0.18148</td><td>Length 3.80 → 4.5 min</td></tr>
+<tr><td>8</td><td><a href="#game7">Once Upon a Merge iOS</a></td><td>308</td><td>26.29%</td><td>1.97%</td><td>23.75</td><td>—</td><td>$0.07978</td><td>Sessions 4.06 → 5.0</td></tr>
+<tr><td>9</td><td><a href="#game8">SpellCraft: Wizard Merge Game</a></td><td>160</td><td>20.39%</td><td>0.58%</td><td>21.33</td><td>$0.00114</td><td>$0.05060</td><td>D30 0.58% → 1–1.5%</td></tr>
+</tbody></table></div><h3>What to compare across games</h3><p>Review Beachside Town iOS’s opening sequence alongside Bible Merge and Makeover. Compare its progression milestones with Once upon a Merge and its session depth with Merge Fever Town iOS. Inspect Merge Fever Android’s refill timing for ideas for SpellCraft and Once Upon a Merge iOS, and its optional ad placements for Makeover and Bible Merge. Match country, acquisition channel and build before treating differences as design effects.</p>
+</section>
+<section id="method">
+<div class="label">02 / Evidence · <a href="#top">Contents ↑</a></div>
+<h2>How to read the comparison</h2>
+<p>GameAnalytics AnalyticsIQ · TheAppGuruz · global · 1–30 November 2026. Exact-day D1 and D7 returns use November installs and were checked across two reports. D30 uses 1–31 October installs so the full 30-day window can close. These rates cannot describe one cohort’s complete retention curve.</p>
+<p>Game names follow the dashboard. Listings without an explicit platform suffix are shown under their original names. No platforms or games are pooled. Only Merge Fever Android reached the benchmark’s 10,000 MAU minimum. For the other eight, treat placements as directional comparisons with larger games.</p>
+<p>The supplied GameAnalytics global reference covers roughly 5,500 games for retention and engagement and 1,800 games reporting payer activity for monetization. The reference was supplied in the conversation and was not independently audited. P50 describes a typical game. P75 is a useful stretch target. P95 is exceptional.</p>
+<h3>Calculations</h3><ol><li>Divide exact-day returners by installs. Stickiness is average DAU divided by MAU. Divide sessions started by active-user days. Session length and daily playtime use the dashboard’s weighted time measures converted to minutes.</li><li>Divide purchase revenue and impression-level ad revenue separately by active-user days. Compare the supplied ARPDAU row with IAP only. Divide purchase revenue and transaction counts separately by monthly unique payers. Some dashboard counts were rounded in thousands, so derived figures are approximate.</li><li>Within each metric’s own band, add the fraction of the distance between its two cutoffs times the percentile span to the lower rank. Use natural logs of the value and both cutoffs for all four monetization rows. For example, Merge Fever Android D1 gives 75 + 20 × (33.26 − 28.02) / (40.36 − 28.02) ≈ 83.5. Never combine ranks to infer another metric.</li><li>Below P25, use 25 × (value / P25)<sup>ln(2) / ln(P50 / P25)</sup> as a rough extrapolation. Only the band is supported there. Ranks use unrounded inputs. A dash marks an unavailable or undefined metric excluded from ranking.</li></ol>
+</section>
+<section id="scores">
+<div class="label">03 / Comparison · <a href="#top">Contents ↑</a></div>
+<h2>Estimated percentile by game</h2>
+<p>Each column compares one metric with its own reference distribution. The scorecards below show all four cutoffs, the raw inputs and the three strongest and weakest available ranks.</p><h3>Retention and engagement</h3><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Game</th><th scope="col">D1</th><th scope="col">D7</th><th scope="col">D30</th><th scope="col">Stickiness</th><th scope="col">Sessions / DAU</th><th scope="col">Session min</th><th scope="col">Playtime min / DAU</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="#game0">Beachside Town</a></td><td><span class="rank r3">≈P93.1</span></td><td><span class="rank r3">≈P84.1</span></td><td><span class="rank r3">≈P81.5</span></td><td><span class="rank r3">≈P86.6</span></td><td><span class="rank r2">≈P59.3</span></td><td><span class="rank r3">≈P80.0</span></td><td><span class="rank r3">≈P79.3</span></td></tr>
+<tr><td>2</td><td><a href="#game1">Beachside Town iOS</a></td><td><span class="rank r3">≈P94.2</span></td><td><span class="rank r3">≈P88.9</span></td><td><span class="rank r3">≈P87.8</span></td><td><span class="rank r3">≈P91.6</span></td><td><span class="rank r2">≈P66.7</span></td><td><span class="rank r3">≈P79.0</span></td><td><span class="rank r3">≈P79.6</span></td></tr>
+<tr><td>3</td><td><a href="#game2">Bible Merge</a></td><td><span class="rank r1">≈P43.8</span></td><td><span class="rank r2">≈P69.0</span></td><td><span class="rank r3">≈P75.6</span></td><td><span class="rank r3">≈P76.7</span></td><td><span class="rank r3">≈P77.3</span></td><td><span class="rank r3">≈P75.5</span></td><td><span class="rank r3">≈P81.4</span></td></tr>
+<tr><td>4</td><td><a href="#game3">Makeover - Android</a></td><td><span class="rank r1">≈P35.4</span></td><td><span class="rank r2">≈P52.0</span></td><td><span class="rank r1">≈P33.4</span></td><td><span class="rank r1">≈P48.8</span></td><td><span class="rank r1">≈P37.4</span></td><td><span class="rank r2">≈P69.5</span></td><td><span class="rank r2">≈P62.1</span></td></tr>
+<tr><td>5</td><td><a href="#game4">Merge Fever - Android</a></td><td><span class="rank r3">≈P83.5</span></td><td><span class="rank r3">≈P79.6</span></td><td><span class="rank r3">≈P79.1</span></td><td><span class="rank r3">≈P89.0</span></td><td><span class="rank r3">≈P92.9</span></td><td><span class="rank r2">≈P66.9</span></td><td><span class="rank r3">≈P85.8</span></td></tr>
+<tr><td>6</td><td><a href="#game5">Merge Fever Town iOS</a></td><td><span class="rank r3">≈P81.9</span></td><td><span class="rank r2">≈P73.9</span></td><td><span class="rank r3">≈P75.1</span></td><td><span class="rank r3">≈P81.0</span></td><td><span class="rank r3">≈P78.6</span></td><td><span class="rank r2">≈P59.0</span></td><td><span class="rank r2">≈P74.8</span></td></tr>
+<tr><td>7</td><td><a href="#game6">Once upon a Merge</a></td><td><span class="rank r3">≈P76.1</span></td><td><span class="rank r2">≈P64.3</span></td><td><span class="rank r2">≈P51.7</span></td><td><span class="rank r3">≈P79.1</span></td><td><span class="rank r2">≈P62.4</span></td><td><span class="rank r3">≈P77.9</span></td><td><span class="rank r3">≈P78.6</span></td></tr>
+<tr><td>8</td><td><a href="#game7">Once Upon a Merge iOS</a></td><td><span class="rank r2">≈P69.4</span></td><td><span class="rank r3">≈P81.2</span></td><td><span class="rank r3">≈P75.7</span></td><td><span class="rank r3">≈P79.7</span></td><td><span class="rank r1">≈P43.0</span></td><td><span class="rank r3">≈P78.0</span></td><td><span class="rank r2">≈P69.8</span></td></tr>
+<tr><td>9</td><td><a href="#game8">SpellCraft: Wizard Merge Game</a></td><td><span class="rank r2">≈P50.2</span></td><td><span class="rank r2">≈P65.9</span></td><td><span class="rank r1">≈P37.2</span></td><td><span class="rank r3">≈P76.0</span></td><td><span class="rank r1">≈P35.8</span></td><td><span class="rank r3">≈P76.9</span></td><td><span class="rank r2">≈P65.4</span></td></tr>
+</tbody></table></div><h3>Monetization</h3><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Game</th><th scope="col">IAP ARPDAU</th><th scope="col">Ad ARPDAU</th><th scope="col">ARPPU</th><th scope="col">Transactions / payer</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="#game0">Beachside Town</a></td><td><span class="rank r2">≈P71.0</span></td><td><span class="rank r3">≈P85.4</span></td><td><span class="rank r2">≈P55.2</span></td><td><span class="rank r2">≈P69.2</span></td></tr>
+<tr><td>2</td><td><a href="#game1">Beachside Town iOS</a></td><td><span class="rank r2">≈P72.2</span></td><td><span class="rank r3">≈P84.5</span></td><td><span class="rank r2">≈P54.8</span></td><td><span class="rank r2">≈P68.5</span></td></tr>
+<tr><td>3</td><td><a href="#game2">Bible Merge</a></td><td><span class="rank r2">≈P71.7</span></td><td><span class="rank r2">≈P71.0</span></td><td><span class="rank r2">≈P50.8</span></td><td><span class="rank r2">≈P73.6</span></td></tr>
+<tr><td>4</td><td><a href="#game3">Makeover - Android</a></td><td>—</td><td><span class="rank r1">≈P37.2</span></td><td>—</td><td>—</td></tr>
+<tr><td>5</td><td><a href="#game4">Merge Fever - Android</a></td><td><span class="rank r2">≈P65.5</span></td><td><span class="rank r3">≈P87.6</span></td><td><span class="rank r2">≈P57.0</span></td><td><span class="rank r2">≈P72.1</span></td></tr>
+<tr><td>6</td><td><a href="#game5">Merge Fever Town iOS</a></td><td><span class="rank r2">≈P64.9</span></td><td><span class="rank r3">≈P85.4</span></td><td><span class="rank r2">≈P50.9</span></td><td><span class="rank r2">≈P50.0</span></td></tr>
+<tr><td>7</td><td><a href="#game6">Once upon a Merge</a></td><td><span class="rank r2">≈P62.7</span></td><td><span class="rank r3">≈P75.3</span></td><td><span class="rank r1">≈P40.3</span></td><td><span class="rank r2">≈P55.0</span></td></tr>
+<tr><td>8</td><td><a href="#game7">Once Upon a Merge iOS</a></td><td>—</td><td><span class="rank r2">≈P68.4</span></td><td>—</td><td>—</td></tr>
+<tr><td>9</td><td><a href="#game8">SpellCraft: Wizard Merge Game</a></td><td><span class="rank r0">≈P23.9</span></td><td><span class="rank r2">≈P58.2</span></td><td><span class="rank r0">≈P4.0</span></td><td><span class="rank r0">≈P18.3</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="game0">
+<div class="label">04 / Scorecard 1 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Beachside Town</h2>
+<p>Players come back often across the month and stay for long sessions. Purchase frequency is respectable, but spending per payer is close to the median. Preserve the opening experience while testing the value of paid offers.</p>
+<p class="note">2,620 MAU · 12,401 active-user days · 62,890 sessions · 52 reported payers · 169 transactions · IAP $651.21 · Ads $2257.47</p>
+<p class="note">November installs 1,444 · D1 returns 566 · D7 returns 159 &nbsp; / &nbsp; October installs 1,597 · D30 returns 54</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>39.20%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r3">≈P93.1</span> <small>P75–P95</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>11.01%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r3">≈P84.1</span> <small>P75–P95</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>3.38%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P81.5</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>15.78%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P86.6</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>5.07</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r2">≈P59.3</span> <small>P50–P75</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>6.35</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P80.0</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>33.88</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r3">≈P79.3</span> <small>P75–P95</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.05251</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P71.0</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.18204</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r3">≈P85.4</span> <small>P75–P95</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$12.52</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r2">≈P55.2</span> <small>P50–P75</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>3.25</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P69.2</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · D1 <span class="rank r3">≈P93.1</span> · Stickiness <span class="rank r3">≈P86.6</span> · Ad ARPDAU <span class="rank r3">≈P85.4</span></p><p><b>Weakest</b> · ARPPU <span class="rank r2">≈P55.2</span> · Sessions / DAU <span class="rank r2">≈P59.3</span> · Transactions / payer <span class="rank r2">≈P69.2</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Test higher-value bundles and event passes by purchase history</td><td>ARPPU $12.52 → $16–18</td></tr>
+<tr><td>2</td><td>Give players a short objective when generators refill</td><td>Sessions 5.07 → 6.0</td></tr>
+<tr><td>3</td><td>Offer a relevant follow-up after the first bundle is consumed</td><td>Transactions per payer 3.25 → 3.8</td></tr>
+</tbody></table></div>
+</section>
+<section id="game1">
+<div class="label">04 / Scorecard 2 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Beachside Town iOS</h2>
+<p>The strongest D1, D7 and D30 of these listings. D1 sits just 0.51 percentage points below P95. The gap between loyalty and spending makes premium rewards worth testing. Study this onboarding and first-week progression before changing them.</p>
+<p class="note">2,950 MAU · 16,855 active-user days · 94,260 sessions · 79 reported payers · 252 transactions · IAP $975.27 · Ads $2929.47</p>
+<p class="note">November installs 1,295 · D1 returns 516 · D7 returns 170 &nbsp; / &nbsp; October installs 1,963 · D30 returns 96</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>39.85%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r3">≈P94.2</span> <small>P75–P95</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>13.13%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r3">≈P88.9</span> <small>P75–P95</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>4.89%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P87.8</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>19.05%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P91.6</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>5.59</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r2">≈P66.7</span> <small>P50–P75</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>6.08</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P79.0</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>34.35</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r3">≈P79.6</span> <small>P75–P95</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.05786</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P72.2</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.17380</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r3">≈P84.5</span> <small>P75–P95</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$12.35</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r2">≈P54.8</span> <small>P50–P75</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>3.19</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P68.5</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · D1 <span class="rank r3">≈P94.2</span> · Stickiness <span class="rank r3">≈P91.6</span> · D7 <span class="rank r3">≈P88.9</span></p><p><b>Weakest</b> · ARPPU <span class="rank r2">≈P54.8</span> · Sessions / DAU <span class="rank r2">≈P66.7</span> · Transactions / payer <span class="rank r2">≈P68.5</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Test premium rewards for established payers</td><td>ARPPU $12.35 → $17–19</td></tr>
+<tr><td>2</td><td>Tie follow-up offers to progression milestones</td><td>Transactions per payer 3.19 → 3.8</td></tr>
+<tr><td>3</td><td>Add optional short objectives between long sessions</td><td>Sessions 5.59 → 6.3</td></tr>
+</tbody></table></div>
+</section>
+<section id="game2">
+<div class="label">04 / Scorecard 3 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Bible Merge</h2>
+<p>D1 falls below median while D30 and all four engagement metrics reach the top quarter. This could reflect early friction or acquisition mismatch. Check whether the first 15 minutes connect merging to the biblical story promised in the ads.</p>
+<p class="note">1,640 MAU · 4,640 active-user days · 30,780 sessions · 24 reported payers · 87 transactions · IAP $257.81 · Ads $414.53</p>
+<p class="note">November installs 1,173 · D1 returns 216 · D7 returns 73 &nbsp; / &nbsp; October installs 1,385 · D30 returns 27</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>18.41%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r1">≈P43.8</span> <small>P25–P50</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>6.22%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r2">≈P69.0</span> <small>P50–P75</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>1.95%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P75.6</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>9.43%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P76.7</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>6.63</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r3">≈P77.3</span> <small>P75–P95</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>5.15</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P75.5</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>37.42</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r3">≈P81.4</span> <small>P75–P95</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.05556</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P71.7</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.08934</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r2">≈P71.0</span> <small>P50–P75</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$10.74</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r2">≈P50.8</span> <small>P50–P75</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>3.63</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P73.6</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · Playtime min / DAU <span class="rank r3">≈P81.4</span> · Sessions / DAU <span class="rank r3">≈P77.3</span> · Stickiness <span class="rank r3">≈P76.7</span></p><p><b>Weakest</b> · D1 <span class="rank r1">≈P43.8</span> · ARPPU <span class="rank r2">≈P50.8</span> · D7 <span class="rank r2">≈P69.0</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Segment tutorial exits by acquisition source and give the first meaningful story reward earlier</td><td>D1 18.41% → 24–26%</td></tr>
+<tr><td>2</td><td>Improve the first week’s story goals and daily objectives</td><td>D7 6.22% → 7.5–8%</td></tr>
+<tr><td>3</td><td>Test higher-value bundles with engaged players</td><td>ARPPU $10.74 → $14–16</td></tr>
+</tbody></table></div>
+</section>
+<section id="game3">
+<div class="label">04 / Scorecard 4 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Makeover - Android</h2>
+<p>Session length is above median, but players reopen infrequently. Just 16 of 3,071 October installs returned on D30. Verify IAP reporting before increasing ad pressure. Daily purchase rows and the total showed N/A despite a chart reading $0.</p>
+<p class="note">3,170 MAU · 5,655 active-user days · 21,290 sessions · 0 reported payers · — transactions · IAP — · Ads $76.17</p>
+<p class="note">November installs 2,654 · D1 returns 419 · D7 returns 107 &nbsp; / &nbsp; October installs 3,071 · D30 returns 16</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>15.79%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r1">≈P35.4</span> <small>P25–P50</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>4.03%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r2">≈P52.0</span> <small>P50–P75</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>0.52%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r1">≈P33.4</span> <small>P25–P50</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>5.95%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r1">≈P48.8</span> <small>P25–P50</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>3.76</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r1">≈P37.4</span> <small>P25–P50</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>4.60</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r2">≈P69.5</span> <small>P50–P75</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>19.50</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r2">≈P62.1</span> <small>P50–P75</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>—</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td>—</td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.01347</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r1">≈P37.2</span> <small>P25–P50</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>—</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td>—</td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>—</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td>—</td></tr>
+</tbody></table></div><p><b>Strongest</b> · Session min <span class="rank r2">≈P69.5</span> · Playtime min / DAU <span class="rank r2">≈P62.1</span> · D7 <span class="rank r2">≈P52.0</span></p><p><b>Weakest</b> · D30 <span class="rank r1">≈P33.4</span> · D1 <span class="rank r1">≈P35.4</span> · Ad ARPDAU <span class="rank r1">≈P37.2</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Deliver the first visible makeover transformation sooner and inspect exits</td><td>D1 15.79% → 21–23%</td></tr>
+<tr><td>2</td><td>Create multi-day makeover milestones with visible progress</td><td>D30 0.52% → 1.0–1.3%</td></tr>
+<tr><td>3</td><td>Test daily tasks tied to unfinished objectives and replenishment</td><td>Sessions 3.76 → 4.5–5.0</td></tr>
+</tbody></table></div>
+</section>
+<section id="game4">
+<div class="label">04 / Scorecard 5 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Merge Fever - Android</h2>
+<p>The highest session frequency, daily playtime and ad ARPDAU. Short visits could be natural for an energy game or reflect frequent interruptions. The clearest commercial question is whether first-time buyers can find a suitable second purchase. See the <a href='#iap'>IAP investigation</a>.</p>
+<p class="note">11,690 MAU · 60,730 active-user days · 590,370 sessions · 155 reported payers · 541 transactions · IAP $2064.96 · Ads $12370.79</p>
+<p class="note">November installs 6,067 · D1 returns 2,018 · D7 returns 547 &nbsp; / &nbsp; October installs 6,658 · D30 returns 185</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>33.26%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r3">≈P83.5</span> <small>P75–P95</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>9.02%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r3">≈P79.6</span> <small>P75–P95</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>2.78%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P79.1</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>17.32%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P89.0</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>9.72</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r3">≈P92.9</span> <small>P75–P95</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>4.40</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r2">≈P66.9</span> <small>P50–P75</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>44.82</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r3">≈P85.8</span> <small>P75–P95</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.03400</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P65.5</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.20370</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r3">≈P87.6</span> <small>P75–P95</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$13.32</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r2">≈P57.0</span> <small>P50–P75</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>3.49</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P72.1</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · Sessions / DAU <span class="rank r3">≈P92.9</span> · Stickiness <span class="rank r3">≈P89.0</span> · Ad ARPDAU <span class="rank r3">≈P87.6</span></p><p><b>Weakest</b> · ARPPU <span class="rank r2">≈P57.0</span> · IAP ARPDAU <span class="rank r2">≈P65.5</span> · Session min <span class="rank r2">≈P66.9</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Test contextual offers at moments of need and a smaller repeat purchase</td><td>IAP ARPDAU $0.034 → $0.050–0.060</td></tr>
+<tr><td>2</td><td>Test premium pass value and segmented bundles</td><td>ARPPU $13.32 → $17–20</td></tr>
+<tr><td>3</td><td>Test an energy or generator adjustment in isolation and protect return frequency</td><td>Session length 4.40 → 5.0–5.3 min</td></tr>
+</tbody></table></div>
+</section>
+<section id="game5">
+<div class="label">04 / Scorecard 6 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Merge Fever Town iOS</h2>
+<p>Players return often but spend less time per visit. D7 and playtime sit just below P75. Only ten payers inform these results. Check app versions, economy settings and acquisition markets before attributing the differences to platform.</p>
+<p class="note">909 MAU · 3,328 active-user days · 22,930 sessions · 10 reported payers · 20 transactions · IAP $107.88 · Ads $603.98</p>
+<p class="note">November installs 350 · D1 returns 113 · D7 returns 24 &nbsp; / &nbsp; October installs 661 · D30 returns 12</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>32.29%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r3">≈P81.9</span> <small>P75–P95</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>6.86%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r2">≈P73.9</span> <small>P50–P75</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>1.82%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P75.1</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>12.20%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P81.0</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>6.89</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r3">≈P78.6</span> <small>P75–P95</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>3.80</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r2">≈P59.0</span> <small>P50–P75</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>26.52</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r2">≈P74.8</span> <small>P50–P75</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.03242</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P64.9</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.18148</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r3">≈P85.4</span> <small>P75–P95</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$10.79</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r2">≈P50.9</span> <small>P50–P75</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>2.00</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P50.0</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · Ad ARPDAU <span class="rank r3">≈P85.4</span> · D1 <span class="rank r3">≈P81.9</span> · Stickiness <span class="rank r3">≈P81.0</span></p><p><b>Weakest</b> · Transactions / payer <span class="rank r2">≈P50.0</span> · ARPPU <span class="rank r2">≈P50.9</span> · Session min <span class="rank r2">≈P59.0</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Investigate where short sessions end and compare with Android</td><td>Length 3.80 → 4.5 min</td></tr>
+<tr><td>2</td><td>Improve progression and events on days 2–7</td><td>D7 6.86% → 8–9%</td></tr>
+<tr><td>3</td><td>Test a relevant follow-up after the first transaction</td><td>Transactions per payer 2.00 → 2.7–3.0</td></tr>
+</tbody></table></div>
+</section>
+<section id="game6">
+<div class="label">04 / Scorecard 7 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Once upon a Merge</h2>
+<p>D1 is above P75 while D30 is near the median. Only 21 of 2,418 October installs came back on D30. Long visits suggest the core loop engages active players. Check repetitive orders, energy requirements and time between story milestones. D30 uses a different install month.</p>
+<p class="note">3,100 MAU · 10,183 active-user days · 53,910 sessions · 37 reported payers · 84 transactions · IAP $278.60 · Ads $1107.33</p>
+<p class="note">November installs 2,172 · D1 returns 624 · D7 returns 122 &nbsp; / &nbsp; October installs 2,418 · D30 returns 21</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>28.73%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r3">≈P76.1</span> <small>P75–P95</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>5.62%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r2">≈P64.3</span> <small>P50–P75</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>0.87%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r2">≈P51.7</span> <small>P50–P75</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>10.95%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P79.1</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>5.29</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r2">≈P62.4</span> <small>P50–P75</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>5.78</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P77.9</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>32.68</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r3">≈P78.6</span> <small>P75–P95</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.02736</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r2">≈P62.7</span> <small>P50–P75</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.10874</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r3">≈P75.3</span> <small>P75–P95</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$7.53</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r1">≈P40.3</span> <small>P25–P50</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>2.27</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r2">≈P55.0</span> <small>P50–P75</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · Stickiness <span class="rank r3">≈P79.1</span> · Playtime min / DAU <span class="rank r3">≈P78.6</span> · Session min <span class="rank r3">≈P77.9</span></p><p><b>Weakest</b> · ARPPU <span class="rank r1">≈P40.3</span> · D30 <span class="rank r2">≈P51.7</span> · Transactions / payer <span class="rank r2">≈P55.0</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Audit difficulty and content repetition at levels reached on days 7–30</td><td>D30 0.87% → 1.4–1.8%</td></tr>
+<tr><td>2</td><td>Unlock meaningful goals during the first week</td><td>D7 5.62% → 7–7.5%</td></tr>
+<tr><td>3</td><td>Test bundles at additional spending tiers</td><td>ARPPU $7.53 → $10.50–12</td></tr>
+</tbody></table></div>
+</section>
+<section id="game7">
+<div class="label">04 / Scorecard 8 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>Once Upon a Merge iOS</h2>
+<p>Longer visits coexist with below-median session frequency. D7 represents 17 returning players and D30 only five. Verify purchase tracking and gather more cohorts before broad economy changes. No usable IAP revenue or transaction total was reported.</p>
+<p class="note">308 MAU · 1,047 active-user days · 4,248 sessions · 0 reported payers · — transactions · IAP — · Ads $83.53</p>
+<p class="note">November installs 175 · D1 returns 46 · D7 returns 17 &nbsp; / &nbsp; October installs 254 · D30 returns 5</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>26.29%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r2">≈P69.4</span> <small>P50–P75</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>9.71%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r3">≈P81.2</span> <small>P75–P95</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>1.97%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r3">≈P75.7</span> <small>P75–P95</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>11.33%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P79.7</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>4.06</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r1">≈P43.0</span> <small>P25–P50</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>5.82</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P78.0</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>23.75</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r2">≈P69.8</span> <small>P50–P75</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>—</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td>—</td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.07978</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r2">≈P68.4</span> <small>P50–P75</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>—</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td>—</td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>—</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td>—</td></tr>
+</tbody></table></div><p><b>Strongest</b> · D7 <span class="rank r3">≈P81.2</span> · Stickiness <span class="rank r3">≈P79.7</span> · Session min <span class="rank r3">≈P78.0</span></p><p><b>Weakest</b> · Sessions / DAU <span class="rank r1">≈P43.0</span> · Ad ARPDAU <span class="rank r2">≈P68.4</span> · D1 <span class="rank r2">≈P69.4</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Test return cues around energy, generators and events</td><td>Sessions 4.06 → 5.0</td></tr>
+<tr><td>2</td><td>Give players a reason to resume unfinished progress tomorrow</td><td>D1 26.29% → 29–31%</td></tr>
+<tr><td>3</td><td>Test optional rewarded ads at relevant moments</td><td>Ad ARPDAU $0.0798 → $0.095–0.107</td></tr>
+</tbody></table></div>
+</section>
+<section id="game8">
+<div class="label">04 / Scorecard 9 of 9 · <a href="#top">Contents ↑</a></div>
+<h2>SpellCraft: Wizard Merge Game</h2>
+<p>Long sessions coexist with weak frequency and D30. Six people returned on D7 and one on D30. One additional D30 return would change 0.58% to 1.17%. One $0.49 purchase drives all three IAP results. The estimated ranks below P25 are especially uncertain.</p>
+<p class="note">160 MAU · 430 active-user days · 1,584 sessions · 1 reported payers · 1 transactions · IAP $0.49 · Ads $21.76</p>
+<p class="note">November installs 103 · D1 returns 21 · D7 returns 6 &nbsp; / &nbsp; October installs 171 · D30 returns 1</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Metric</th><th scope="col">Game</th><th scope="col">P25</th><th scope="col">P50</th><th scope="col">P75</th><th scope="col">P95</th><th scope="col">Rank and band</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>D1</td><td><b>20.39%</b></td><td>12.56%</td><td>20.33%</td><td>28.02%</td><td>40.36%</td><td><span class="rank r2">≈P50.2</span> <small>P50–P75</small></td></tr>
+<tr><td>2</td><td>D7</td><td><b>5.83%</b></td><td>2.01%</td><td>3.78%</td><td>7.00%</td><td>15.81%</td><td><span class="rank r2">≈P65.9</span> <small>P50–P75</small></td></tr>
+<tr><td>3</td><td>D30</td><td><b>0.58%</b></td><td>0.38%</td><td>0.80%</td><td>1.80%</td><td>6.63%</td><td><span class="rank r1">≈P37.2</span> <small>P25–P50</small></td></tr>
+<tr><td>4</td><td>Stickiness</td><td><b>8.96%</b></td><td>4.89%</td><td>6.00%</td><td>8.32%</td><td>21.21%</td><td><span class="rank r3">≈P76.0</span> <small>P75–P95</small></td></tr>
+<tr><td>5</td><td>Sessions / DAU</td><td><b>3.68</b></td><td>3.12</td><td>4.42</td><td>6.18</td><td>10.13</td><td><span class="rank r1">≈P35.8</span> <small>P25–P50</small></td></tr>
+<tr><td>6</td><td>Session min</td><td><b>5.53</b></td><td>1.96</td><td>3.11</td><td>5.02</td><td>10.30</td><td><span class="rank r3">≈P76.9</span> <small>P75–P95</small></td></tr>
+<tr><td>7</td><td>Playtime min / DAU</td><td><b>21.33</b></td><td>7.71</td><td>12.84</td><td>26.60</td><td>60.19</td><td><span class="rank r2">≈P65.4</span> <small>P50–P75</small></td></tr>
+<tr><td>8</td><td>IAP ARPDAU</td><td><b>$0.00114</b></td><td>$0.0013</td><td>$0.0101</td><td>$0.0718</td><td>$0.6123</td><td><span class="rank r0">≈P23.9</span> <small>Below P25</small></td></tr>
+<tr><td>9</td><td>Ad ARPDAU</td><td><b>$0.05060</b></td><td>$0.0054</td><td>$0.0351</td><td>$0.1070</td><td>$0.2970</td><td><span class="rank r2">≈P58.2</span> <small>P50–P75</small></td></tr>
+<tr><td>10</td><td>ARPPU</td><td><b>$0.49</b></td><td>$4.50</td><td>$10.46</td><td>$24.84</td><td>$225.17</td><td><span class="rank r0">≈P4.0</span> <small>Below P25</small></td></tr>
+<tr><td>11</td><td>Transactions / payer</td><td><b>1.00</b></td><td>1.24</td><td>2.00</td><td>3.76</td><td>21.14</td><td><span class="rank r0">≈P18.3</span> <small>Below P25</small></td></tr>
+</tbody></table></div><p><b>Strongest</b> · Session min <span class="rank r3">≈P76.9</span> · Stickiness <span class="rank r3">≈P76.0</span> · D7 <span class="rank r2">≈P65.9</span></p><p><b>Weakest</b> · ARPPU <span class="rank r0">≈P4.0</span> · Transactions / payer <span class="rank r0">≈P18.3</span> · IAP ARPDAU <span class="rank r0">≈P23.9</span></p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Action in priority order</th><th scope="col">Proposed target</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Test long-term progression goals and validate with more installs</td><td>D30 0.58% → 1–1.5%</td></tr>
+<tr><td>2</td><td>Improve short-term objectives and daily return cues</td><td>Sessions 3.68 → 4.5</td></tr>
+<tr><td>3</td><td>Verify billing and grant reporting before testing a clearly priced introductory bundle</td><td>IAP ARPDAU $0.00114 → $0.005–0.010</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="iap">
+<div class="label">05 / Merge Fever Android · <a href="#top">Contents ↑</a></div>
+<h2>Frequent play brings in ad revenue. Repeat buyers drive IAP.</h2>
+<p>About 2,024 players were active each day. Across 60,730 active-user days and 590,370 sessions, the game earned <b>$14,435.75</b>. Ads generated $12,370.79 (85.7%) and purchases $2,064.96 (14.3%). Together they produced $0.2377 per active-user day.</p>
+<p>Monthly payer penetration was 155 / 11,690 ≈ 1.33%. The 155 payers made 541 purchases. Frequency reached ≈P72.1, but the average transaction was $3.82 and monthly ARPPU reached only ≈P57.0. Revenue per active-user day follows directly from the raw totals.</p>
+<div class="bar">155 payers / 60,730 active-user days × 3.49 purchases per payer × $3.82 ≈ $0.034 IAP ARPDAU</div><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Purchase type</th><th scope="col">Transactions</th><th scope="col">Revenue</th><th scope="col">Average sale</th><th scope="col">Revenue share</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>First purchase</td><td>86</td><td>$103.75</td><td>$1.21</td><td>5.0%</td></tr>
+<tr><td>2</td><td>Subsequent purchase</td><td>455</td><td>$1,961.21</td><td>$4.31</td><td>95.0%</td></tr>
+</tbody></table></div><h3>How many buyers came back?</h3><p>86 first buyers + 90 buyers with a subsequent purchase − 155 distinct payers = 21 people in both groups. That leaves 65 first-only buyers and 69 returning buyers who first paid before November. Only 21 / 86 (24.4%) of new buyers bought again within November. Late entrants had fewer days to repeat. Measure D7 and D14 from each first purchase before using this as a benchmark.</p>
+<div class="callout"><b>Working explanation</b> · A cheap first purchase and a large jump to the next featured pack could limit spend. The data establish concentration and a price gap. They cannot establish which offer an individual saw next or why they declined.</div>
+</section>
+<section id="products">
+<div class="label">06 / Product mix · <a href="#top">Contents ↑</a></div>
+<h2>Five energy products earned $897.80</h2>
+<p>Super Charge, Ultra Charge and three Decoy offers contributed 43.5% of IAP. Super Charge (<code>superCharge1</code>) brought in 55 of 86 first purchases (64%), worth $23.69. Its 68 total transactions produced just $28.72.</p>
+<p>Ultra Charge (<code>superCharge2</code>) generated $614.43, or 29.75% of IAP, from 15 buyers. That is 5.6 transactions and $40.96 per buyer. No first purchases were attributed to it. Test whether a middle pack attracts new repeat buyers without displacing these high-value sales.</p>
+<p>Super Pass averaged $19.12 across 13 sales. The 5,190 users recorded for <code>season_pass_progression</code> indicate reach. Eligibility and actual offer views are unknown, so a conversion rate cannot be calculated from that event.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">GameAnalytics product</th><th scope="col">USD</th><th scope="col">Share</th><th scope="col">Sales</th><th scope="col">First sales</th><th scope="col">Mean sale</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>superCharge2</code></td><td>$614.43</td><td>29.76%</td><td>84</td><td>0</td><td>$7.31</td></tr>
+<tr><td>2</td><td><code>superPass1</code></td><td>$248.57</td><td>12.04%</td><td>13</td><td>1</td><td>$19.12</td></tr>
+<tr><td>3</td><td><code>energyDecoy3</code></td><td>$185.64</td><td>8.99%</td><td>39</td><td>0</td><td>$4.76</td></tr>
+<tr><td>4</td><td><code>exclusiveOffer</code></td><td>$147.05</td><td>7.12%</td><td>74</td><td>0</td><td>$1.99</td></tr>
+<tr><td>5</td><td><code>superGems1</code></td><td>$122.65</td><td>5.94%</td><td>55</td><td>2</td><td>$2.23</td></tr>
+<tr><td>6</td><td><code>superGems2</code></td><td>$99.90</td><td>4.84%</td><td>10</td><td>0</td><td>$9.99</td></tr>
+<tr><td>7</td><td><code>elegentOffer</code></td><td>$97.75</td><td>4.73%</td><td>10</td><td>0</td><td>$9.78</td></tr>
+<tr><td>8</td><td><code>removeAd</code></td><td>$58.91</td><td>2.85%</td><td>7</td><td>2</td><td>$8.42</td></tr>
+<tr><td>9</td><td><code>chefPass1</code></td><td>$49.71</td><td>2.41%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>10</td><td><code>treasure1</code></td><td>$48.36</td><td>2.34%</td><td>27</td><td>8</td><td>$1.79</td></tr>
+<tr><td>11</td><td><code>energyDecoy1</code></td><td>$46.68</td><td>2.26%</td><td>51</td><td>8</td><td>$0.92</td></tr>
+<tr><td>12</td><td><code>gemPack1</code></td><td>$42.81</td><td>2.07%</td><td>18</td><td>1</td><td>$2.38</td></tr>
+<tr><td>13</td><td><code>gemPack3</code></td><td>$37.11</td><td>1.80%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>14</td><td><code>gemPack2</code></td><td>$36.11</td><td>1.75%</td><td>9</td><td>1</td><td>$4.01</td></tr>
+<tr><td>15</td><td><code>superCharge1</code></td><td>$28.72</td><td>1.39%</td><td>68</td><td>55</td><td>$0.42</td></tr>
+<tr><td>16</td><td><code>energyDecoy2</code></td><td>$22.33</td><td>1.08%</td><td>7</td><td>1</td><td>$3.19</td></tr>
+<tr><td>17</td><td><code>specialOffer1</code></td><td>$22.29</td><td>1.08%</td><td>13</td><td>5</td><td>$1.71</td></tr>
+<tr><td>18</td><td><code>vault3</code></td><td>$22.00</td><td>1.07%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>19</td><td><code>silverOffer</code></td><td>$19.98</td><td>0.97%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>20</td><td><code>vault2</code></td><td>$16.83</td><td>0.82%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>21</td><td><code>ffGems1</code></td><td>$15.04</td><td>0.73%</td><td>10</td><td>1</td><td>$1.50</td></tr>
+<tr><td>22</td><td><code>ffGems3</code></td><td>$9.99</td><td>0.48%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>23</td><td><code>ffGems2</code></td><td>$9.40</td><td>0.46%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>24</td><td><code>vault1</code></td><td>$8.57</td><td>0.42%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>25</td><td><code>treasure2</code></td><td>$8.16</td><td>0.40%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>26</td><td><code>delightOffer</code></td><td>$7.15</td><td>0.35%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>27</td><td><code>storagePremium1</code></td><td>$6.25</td><td>0.30%</td><td>3</td><td>1</td><td>$2.08</td></tr>
+<tr><td>28</td><td><code>coinPack1</code></td><td>$6.21</td><td>0.30%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>29</td><td><code>simpleOffer</code></td><td>$4.98</td><td>0.24%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>30</td><td><code>storagePack1</code></td><td>$4.98</td><td>0.24%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>31</td><td><code>storagePremium2</code></td><td>$4.93</td><td>0.24%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>32</td><td><code>coinPack2</code></td><td>$4.49</td><td>0.22%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>33</td><td><code>msbBOGO_1</code></td><td>$3.99</td><td>0.19%</td><td>—</td><td>0</td><td>—</td></tr>
+<tr><td>34</td><td><code>storagePremium3</code></td><td>$2.99</td><td>0.14%</td><td>—</td><td>0</td><td>—</td></tr>
+</tbody></table></div><p class="note">November · All 34 revenue rows sum to $2,064.96. First sales sum to 86. A dash means the transaction count or mean sale was unavailable. Realized revenue per sale can differ from the project’s default price.</p>
+</section>
+<section id="energy">
+<div class="label">07 / Player experience · <a href="#top">Contents ↑</a></div>
+<h2>What happens when energy runs out</h2>
+<p><code>Out_of_Energy_Displayed</code> recorded approximately 230,030 events from 5,540 distinct users, or 41.5 events per user. Individuals can appear in several rows.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Path</th><th scope="col">Users</th><th scope="col">Events</th><th scope="col">Events / user</th><th scope="col">Related sales</th><th scope="col">Sales / 1,000 events</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Default</td><td>4,550</td><td>114,010</td><td>25.1</td><td>—</td><td>—</td></tr>
+<tr><td>2</td><td>Decoy</td><td>4,560</td><td>83,930</td><td>18.4</td><td>97</td><td>1.16</td></tr>
+<tr><td>3</td><td>Super Charge</td><td>5,310</td><td>29,860</td><td>5.6</td><td>68</td><td>2.28</td></tr>
+<tr><td>4</td><td>Ultra Charge</td><td>245</td><td>2,240</td><td>9.1</td><td>84</td><td>37.50</td></tr>
+</tbody></table></div><p class="callout">These ratios describe volume. They cannot measure conversion. Logs can fire before a view appears, some paths bypass the log, and sales were not joined to individual impressions. Ultra buyers are already selected for prior spending.</p>
+<h3>Code path and possible friction</h3>
+<ol><li><code>GameEnergyHandler.cs</code> around line 301 and <code>SuperChargeOfferHandler.cs</code> 46–131 check the first eligible shortage of the day after the tutorial. A saved Super Charge purchase flag switches the featured offer to Ultra Charge.</li>
+<li><code>SuperChargeOfferPopup.cs</code> 53–104 and <code>CurrencyShortagePopupHandler.cs</code> 58–109 can lead from closing an offer to another confirmation, an interstitial attempt, the normal refill and a Decoy on dismissal. Completing an ad or gem refill clears the follow-up. The Default event can fire before the interstitial, while direct fallbacks can miss it. Repeated prompts could contribute to short visits. Test that explanation against exits.</li>
+<li>About 1,540 users triggered <code>Out_of_Gem_Displayed</code>. <code>EnergyPurchaseView.cs</code> around 252 and <code>DiamondDashOfferView.cs</code> 41–90 route a failed refill to a gem offer or shop. The reviewed path does not explicitly resume the original refill. After buying gems, offer a confirmation to resume without automatic spending. Measure refill completion within five minutes.</li>
+<li><code>oneTimeOffer.cs</code> 57–103 and <code>GameManager.cs</code> 475–495 check the starter offer after tutorial load and at a day change. Players reaching level 5 mid-session may miss that moment. The offer checks its own purchase history, so explicitly identify never-payers for a first-purchase test.</li></ol>
+<h3>What the default economy offers</h3><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Offer</th><th scope="col">Default USD</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Super Charge</td><td>$0.49</td><td>250 energy · 510 energy per dollar</td></tr>
+<tr><td>2</td><td>Ultra Charge</td><td>$6.99</td><td>3,500 energy · 501 energy per dollar</td></tr>
+<tr><td>3</td><td>Decoy 1</td><td>$0.99</td><td>100 energy + 10 gems</td></tr>
+<tr><td>4</td><td>Decoy 2</td><td>$3.99</td><td>250 energy + 50 gems</td></tr>
+<tr><td>5</td><td>Decoy 3</td><td>$4.99</td><td>500 energy + 100 gems</td></tr>
+<tr><td>6</td><td>Starter</td><td>$1.99</td><td>250 gems + 550 coins</td></tr>
+<tr><td>7</td><td>Standard gem pack</td><td>$1.99</td><td>100 gems</td></tr>
+</tbody></table></div><p>Ultra costs 14.27 times as much for 14 times the energy. It gives slightly less energy per dollar. Separate Decoy packs offer other price points, but players may encounter them only after declining earlier prompts.</p>
+<p>Project defaults cap energy at 100 and restore one unit every 120 seconds. Successive 100-energy refills cost 10, 10, 15 and 20 gems. A rewarded ad grants 40 energy by default. Remote settings can change limits. The roughly 1,570 users on <code>Out_Of_Energy_Ad_ButtonClick</code> reflect ad completion in the reviewed path. Whether ads replace purchases remains unproven.</p>
+</section>
+<section id="tracking">
+<div class="label">08 / Measurement · <a href="#top">Contents ↑</a></div>
+<h2>A successful purchase does not prove energy delivery</h2>
+<p>Firebase Android Live v1789 supplies positive rewards. The local fallback omits AB3 energy fields, which can resolve to zero if AB3 is selected without live values. At the inspected default prices, AB3 would deliver about 49.5% of Control’s Super energy per dollar and 40.0% of Control’s Ultra value. <a href="#ab3">CGSDK version 5</a> allocated zero traffic to AB3. This rules out normal v5 assignment as the explanation for November’s gap.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Evidence</th><th scope="col">What was observed</th><th scope="col">What remains unknown</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Firebase · 26 Nov–23 Dec 2026</td><td>IAP_Success had 921 events from 155 users. Super_Charge_IAP_Successful had 116 from 66 users.</td><td>Different window from November. Success fires before credit. Event Value 0 does not mean zero energy. Product, day and level were sent but lacked registered custom dimensions in the reviewed view.</td></tr>
+<tr><td>2</td><td>AnalyticsManager.cs · around 140</td><td>Nonpositive resource amounts are skipped and the source is shared.</td><td>A missing resource record cannot establish the credited amount or distinguish the two offers.</td></tr>
+<tr><td>3</td><td>IAPAnalyticsHandler.cs · 46–121</td><td>Firebase logs attempts, successes and failures separately. GameAnalytics relies on a mapping. 170 of 171 IDs were mapped. The missing com.mf.event.mb_bogo_1 differs from msbBOGO_1.</td><td>Missing mappings, price truncation and caught exceptions can affect reconciliation. No measured loss was established.</td></tr>
+<tr><td>4</td><td>Product grouping</td><td>Base and _ab3 variants share superCharge1 or superCharge2 in GameAnalytics.</td><td>Product totals alone cannot identify the assigned arm.</td></tr>
+</tbody></table></div><h3>Close the measurement gaps before testing</h3><ol><li>Reconcile Google Play, Firebase and GameAnalytics by day, build, product, currency and deduplicated purchase. Separate test transactions and refunds. Check differences in revenue definitions and populations before comparing the game-wide $0.2377 with Entropy’s $0.233 uncapped November total.</li><li>Trace eligibility → visible impression → dismissal or click → billing attempt → failure or success → verified balance change → consumption → repeat purchase. Record failure reason, offer instance, placement, actual SKU, localized price, arm, version, config source, energy before and after, gems, level, exposure count, ads and prior purchases.</li><li>Test both charges under fetched, cached and missing settings. Verify the credited delta against the displayed promise and check duplicate callbacks. A device-level grant audit is still needed to establish whether any buyer received zero.</li></ol>
+</section>
+
+<section id="tests">
+<div class="label">09 / Test plan · <a href="#top">Contents ↑</a></div>
+<h2>Start with eligible first buyers</h2>
+<p>Validate config and grant delivery first, then instrument the funnel. With only 86 first purchases in a month and 15 Ultra buyers, start with the broader eligible audience. Run one change at a time. These are proposed targets, not forecasts.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">Test in launch order</th><th scope="col">Audience and change</th><th scope="col">Success criteria and checks</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Contextual starter</td><td>At level 5 or later, show the unchanged $1.99 starter to never-payers after two shortages and insufficient gems. Exclude tutorials and competing popups. Compare with existing timing.</td><td>Aim for +20% relative D7 first-payer conversion and +15% D14 IAP per eligible player. Track exits and purchase failures.</td></tr>
+<tr><td>2</td><td>Middle energy pack</td><td>For prior Super buyers who have never bought Ultra, show $1.99 for 1,100 energy alongside Ultra. Keep Ultra available and compare with the current offer.</td><td>Aim for +25% relative second-purchase rate within seven days of first purchase and +15% D14 IAP per eligible player. Enroll at first Super purchase for the second-purchase analysis. Check lost Ultra revenue and later upgrades.</td></tr>
+<tr><td>3</td><td>Fewer repeated prompts</td><td>Allow one paid prompt per shortage. Remove the decline confirmation and add a Decoy cooldown. Keep ad policy fixed.</td><td>Reduce monthly Decoy logs per exposed player from 18.4 to 10–13. Aim for +25% purchases per qualified visible impression and +5% continuation. Require stable revenue per eligible player.</td></tr>
+<tr><td>4</td><td>Relevant second purchase</td><td>After the first purchase, test a gem offer at low balance, treasure near the next milestone or ad removal after progression. Test a $2.99–3.99 follow-up separately.</td><td>Aim for +20–30% relative D14 repeat conversion against a fixed-window baseline. Check net spend and five-minute refill completion.</td></tr>
+<tr><td>5</td><td>Pass preview</td><td>For eligible players, show already earned locked rewards, the next reward, time remaining and price. Compare with existing presentation.</td><td>At similar traffic aim for 18–20 sales versus 13 and roughly $340–380 versus $248.57. Require +10% IAP per eligible player.</td></tr>
+</tbody></table></div><p>Assign eligible players once and keep their arm stable. Log assignment and exposure separately. Compare all assigned eligible players over equal follow-up periods. Predefine the minimum detectable effect, sample size and end date using observed baseline rates and revenue variance. Allow cohorts to mature. Report confidence intervals and sensitivity to individual large buyers. Treat underpowered outcomes as inconclusive.</p>
+<p>Protect D1, D7, ad ARPDAU, total ARPDAU and successful grants. Monitor offer exits, session continuation, refunds and substitution between products. Stop on verified grant failures.</p>
+</section>
+<section id="targets">
+<div class="label">10 / Commercial targets · <a href="#top">Contents ↑</a></div>
+<h2>What $0.05 per active-user day would take</h2>
+<p>One illustrative path is 185 payers (1.58% of MAU) × 3.8 transactions × $4.50 = $3,163.50. At unchanged activity this gives $0.0521 IAP ARPDAU, about 53% above baseline. Target 1.55–1.65% payer penetration, $17–18 ARPPU and more than $0.25 total ARPDAU while protecting ad income and retention.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">IAP ARPDAU</th><th scope="col">Monthly IAP at 60,730 days</th><th scope="col">Change vs November</th><th scope="col">Required lift</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$0.0400</td><td>$2429.20</td><td>+$364.24</td><td>+17.6%</td></tr>
+<tr><td>2</td><td>$0.0450</td><td>$2732.85</td><td>+$667.89</td><td>+32.3%</td></tr>
+<tr><td>3</td><td>$0.0500</td><td>$3036.50</td><td>+$971.54</td><td>+47.0%</td></tr>
+<tr><td>4</td><td>$0.0600</td><td>$3643.80</td><td>+$1578.84</td><td>+76.5%</td></tr>
+<tr><td>5</td><td>$0.0718 · P75</td><td>$4360.41</td><td>+$2295.45</td><td>+111.2%</td></tr>
+</tbody></table></div><h3>How much ad revenue can a purchase gain offset?</h3><p>At the November mix, a 1% ad loss costs about $123.71 and requires about 6% more IAP to break even. Model both sides before changing free refills or ad access.</p><div class="scroll" tabindex="0"><table>
+<thead><tr><th scope="col">#</th><th scope="col">IAP lift</th><th scope="col">Ad decline</th><th scope="col">Net monthly change</th><th scope="col">Total ARPDAU</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>+10%</td><td>0%</td><td>+$206.50</td><td>$0.24110</td></tr>
+<tr><td>2</td><td>+10%</td><td>2%</td><td>−$40.92</td><td>$0.23703</td></tr>
+<tr><td>3</td><td>+25%</td><td>3%</td><td>+$145.12</td><td>$0.24009</td></tr>
+<tr><td>4</td><td>+25%</td><td>5%</td><td>−$102.30</td><td>$0.23602</td></tr>
+<tr><td>5</td><td>+50%</td><td>5%</td><td>+$413.94</td><td>$0.24452</td></tr>
+</tbody></table></div><p class="note">These scenarios hold active-user days constant. They exclude changes to retention, acquisition, costs and other revenue sources.</p>
+</section>
+
+<header id="ab3">
+<div class="label">Merge Fever · Android &nbsp; / &nbsp; Production review &nbsp; / &nbsp; 25 Dec 2026</div>
+<h2>AB3 receives no traffic</h2>
+<p>The store pricing experiment is enabled. Version 5 sends every new assignment to Control. Entropy recorded no AB3 comparison group, so neither a revenue lift nor a conversion lift can be measured.</p>
+<div class="facts">
+<div><strong>0%</strong>AB3 configured allocation</div>
+<div><strong>44,145</strong>Control first assignments · Jul 21 – Dec 24</div>
+<div><strong>$0.034</strong>November Control IAP ARPDAU</div>
+</div>
+</header>
+<section>
+<div class="label">01 &nbsp; / &nbsp; Production configuration</div>
+<h2>All four weights are accounted for</h2>
+<p><code>game_store_pricing_v2</code> · <code>prod / 0 / appGuruz / 2004</code> · Config v48 · Experiment v5 · On flag ON</p>
+<div class="bar">Control &nbsp; 100% of configured traffic</div>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>SDK arm</th><th>Shop variant</th><th>Configured</th><th>Observed first assignments</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>Control</td><td>100%</td><td>44,145 (100%)</td></tr>
+<tr><td>2</td><td>1</td><td>AB1</td><td>0%</td><td>No v5 arm reported</td></tr>
+<tr><td>3</td><td>2</td><td>AB2</td><td>0%</td><td>No v5 arm reported</td></tr>
+<tr><td>4</td><td>3</td><td>AB3</td><td>0%</td><td>No v5 arm reported</td></tr>
+</tbody></table></div>
+<p>The allocation string is <code>100_0_0_0</code>. The earliest visible history entry on 7 August 2026 already had those weights and the on flag enabled. The 8 August update changed only the timestamp’s data type. No subsequent allocation change appeared in the experiment history.</p>
+<p class="note">The experiment list said “Running” and “Very stale.” Its detail header said “Unknown.” The production allocation and dated assignment table agree. A running experiment can still send all traffic to one arm.</p>
+</section>
+<section>
+<div class="label">02 &nbsp; / &nbsp; Comparison</div>
+<h2>November 2026 · Control versus AB3</h2>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Measure</th><th>Control</th><th>AB3</th><th>AB3 vs Control</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>First assignments</td><td>6,156</td><td>None reported</td><td>100% vs 0% traffic in Control’s favor</td></tr>
+<tr><td>2</td><td>IAP payer conversion</td><td>Unavailable by arm</td><td>No sample</td><td>Not estimable</td></tr>
+<tr><td>3</td><td>IAP ARPDAU</td><td>$0.034</td><td>No sample</td><td>Not estimable</td></tr>
+<tr><td>4</td><td>Total ARPDAU</td><td>$0.227 capped<br>$0.233 uncapped</td><td>No sample</td><td>Not estimable</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Decision</strong> · AB3 cannot be ranked against Control. Zero assigned traffic leaves no denominator for AB3. Reporting $0 ARPDAU, 0% conversion or a 100% loss would be incorrect.</div>
+<h3>Why the overall payer rate cannot stand in for Control</h3>
+<p>GameAnalytics recorded 155 distinct payers out of approximately 11,690 monthly active users, or <strong>1.33%</strong> across the Android game in November. The experiment report’s payer filter changes the number of data rows while its assignment denominator stays fixed. It does not supply a distinct payer count for the same set of assigned users.</p>
+<p>For a valid arm-level rate, divide distinct assigned players with a purchase during the observation window by all eligible assigned players in that arm using the same window. Dividing the game-wide 155 by 6,156 first assignments would mix different populations.</p>
+</section>
+<section>
+<div class="label">03 &nbsp; / &nbsp; Date checks</div>
+<h2>Control remained the only measured arm</h2>
+<p>Entropy · Experiment Reports · Version 5 only · All countries, cohorts, builds, payer and reinstall statuses · Cleaned tables with dummy IDs excluded · USD</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>2026 period</th><th>Control first assignments</th><th>Control share</th><th>IAP / DAU</th><th>Total / DAU capped</th><th>Total / DAU uncapped</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Jul 21 – Dec 24</td><td>44,145</td><td>100%</td><td>$0.037</td><td>$0.217</td><td>$0.224</td></tr>
+<tr><td>2</td><td>Nov 1 – 30</td><td>6,156</td><td>100%</td><td>$0.034</td><td>$0.227</td><td>$0.233</td></tr>
+<tr><td>3</td><td>Dec 1 – 24</td><td>4,006</td><td>100%</td><td>$0.044</td><td>$0.252</td><td>$0.256</td></tr>
+</tbody></table></div>
+<p class="note">These periods overlap. Counts refer to Entropy’s assigned units at first assignment, distinct from daily active-user counts, sessions and raw rows. The cleaned reports contained 131,029, 18,855 and 12,955 filtered rows respectively. The unfiltered version selector combined two versions and showed arms 0, 1 and 2. The tables above isolate v5.</p>
+<p>Entropy caps individual contributions at the 99.9th percentile. Capped and uncapped IAP revenue per DAU agreed at displayed precision. Total ARPDAU includes ads. The higher December figure is a partial-month observation and cannot be attributed to AB3.</p>
+<p>As a separate check, November GameAnalytics IAP revenue of $2,064.96 divided by approximately 60,730 active-user days gives $0.0340, consistent with the Control figure at displayed precision.</p>
+</section>
+<section>
+<div class="label">04 &nbsp; / &nbsp; Product context</div>
+<h2>AB3 reward settings exist independently of traffic</h2>
+<p>Firebase Remote Config v1789, Android Live, <code>super_charge_offer_data_v3</code> contains positive AB3 values. CGSDK assigns the shop arm. These are separate controls.</p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Product</th><th>Control energy</th><th>AB3 energy</th><th>Control price*</th><th>AB3 price*</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Super Charge</td><td>250</td><td>250</td><td>$0.49</td><td>$0.99</td></tr>
+<tr><td>2</td><td>Ultra Charge</td><td>3,500</td><td>3,000</td><td>$6.99</td><td>$14.99</td></tr>
+</tbody></table></div>
+<p class="note">*Android project defaults. Actual localized store prices were not verified. The local fallback omits both AB3 reward fields. Zero values are possible if AB3 is selected without the live values. No confirmed zero-energy grant was found. Assignment data cannot rule out manual overrides or establish rewards delivered to individual devices.</p>
+<h3>Before considering a new test</h3>
+<ol>
+<li>Verify the local fallback and test reward delivery for both products with and without a successful configuration fetch.</li>
+<li>Record experiment version, assigned arm, actual SKU, purchase success and the balance change after the reward is credited. GameAnalytics combines some shop variants under one product ID.</li>
+<li>Use a fixed follow-up window for distinct payer conversion, IAP revenue per active-user day and total revenue including ads. Check allocation before interpreting lift. Entropy’s 100-unit minimum per arm is an allocation check, not a guarantee of statistical power.</li>
+</ol>
+</section>
+<section>
+<div class="label">05 &nbsp; / &nbsp; Source notes</div>
+<h2>How to reproduce this check</h2>
+<ol>
+<li><a href="https://entropy.chaosenginelabs.com/config-editor/experiments/prod/0/appGuruz/2004">Entropy production configuration</a> · Open <code>game_store_pricing_v2</code>, then Fields and History.</li>
+<li><a href="https://entropy.chaosenginelabs.com/experiments/2004/0/game_store_pricing_v2">Entropy experiment report</a> · Choose Version 5, set the dates above, then inspect allocation details and the IAP Rev / DAU row. The link may reopen with default filters.</li>
+<li><a href="https://console.firebase.google.com/project/merge-fever-android/config/env/firebase">Firebase Remote Config</a> · Android Live reward values. <a href="https://tool.gameanalytics.com/game/221823/explore">GameAnalytics Explore</a> · November Android totals for context.</li>
+<li>Android package <code>com.puzzle.merge.games</code>. Project mapping in <code>RemoteConfigStatusCustomDebugger.cs</code> lines 31–37 and 293–319 uses GID 2004 by default, CLI 0 on Android and CLI 1 on iOS. Runtime GID can override the default. <code>ABTestHandler.cs</code> lines 58–88 maps variant 3 to AB3. <code>Firebase Manager.prefab</code> lines 2641–2644 identifies the pricing experiment.</li>
+</ol>
+</section>
+<footer>Standalone report · 25 December 2026 · All analysis is available offline. Optional dashboard links require authorized access. &nbsp; <a href="#top">Back to contents ↑</a></footer>
+</main>
+</body>
+</html>

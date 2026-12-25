@@ -20,3 +20,4 @@ Static HTML requirements and reports.
 - [Gossip Harbor Monetization Dashboard](./gossip-harbor-monetization-dashboard.html)
 - [Gossip Harbor Order System Tutorial](./gossip-harbor-order-system-tutorial.html)
 - [Bible Merge UI Handoff](./bible-merge-ui-handoff.html)
+- [Merge Fever Android](./merge-fever-android.html)
